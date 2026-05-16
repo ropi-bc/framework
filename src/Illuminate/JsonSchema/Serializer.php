@@ -59,7 +59,7 @@ class Serializer
                 ));
 
                 if ($required !== []) {
-                    $attributes['required'] = $required;
+                    $attributes['required'] = array_map($required, static fn ($key) => (string) $key));
                 }
 
                 $attributes['properties'] = array_map(
